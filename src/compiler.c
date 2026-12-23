@@ -1,10 +1,9 @@
-#include <stddef.h>
-#include <stdlib.h>
 #include <string.h>
 #include <stdio.h>
+#include <stdlib.h>
 
 #include "compiler.h"
-
+/*
 Token *tokenize(const char *str) {
     int amount_of_tokens = 0;
 
@@ -34,14 +33,14 @@ Token *tokenize(const char *str) {
 
     printf("TOKEN COUNT: %d\n", amount_of_tokens);
 
-    size_t c_len = 1;
+    size_t character = 1;
     size_t line = 1;
     size_t t_count = 0;
     TokenType old_tokentype = TOK_NULL;
     TokenType new_tokentype = TOK_EOF;
 
     Token null_token = (Token){
-        .character = c_len,
+        .character = character,
         .count = 1,
         .line = line,
         .token_type = TOK_EOF,
@@ -49,17 +48,31 @@ Token *tokenize(const char *str) {
     tokens[amount_of_tokens - 1] = null_token;
 
     for (int i = 0; i < string_len; i++) {
-        if (old_tokentype == new_tokentype)
+        if (old_tokentype == new_tokentype) {
+            t_count++;
+            continue;
+        };
+
         switch (str[i]) {
             case '+':
+                old_tokentype = TOK_PLUS;
+                break;
+
+            case '\n':
+                line++;
+                break;
+
+            default:
+
                 break;
         }
 
-        c_len++;
+        character++;
     }
 
     return tokens;
 }
+*/
 
     /*
     for (int i = 0; i < string_len; i++) {
