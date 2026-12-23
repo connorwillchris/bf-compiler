@@ -1,6 +1,7 @@
 #include <stddef.h>
 #include <stdlib.h>
 #include <string.h>
+#include <stdio.h>
 
 #include "compiler.h"
 
@@ -22,18 +23,45 @@ Token *tokenize(const char *str) {
             case ',':
                 amount_of_tokens++;
                 break;
+
             default:
                 break;
         }
     }
 
-    amount_of_tokens++; // to handle the null token!
-    Token *tokens = (Token *)malloc(amount_of_tokens * sizeof(Token));
+    amount_of_tokens++;
+    Token *tokens = (Token *)calloc(amount_of_tokens, sizeof(Token));
+
+    printf("TOKEN COUNT: %d\n", amount_of_tokens);
 
     size_t c_len = 1;
     size_t line = 1;
     size_t t_count = 0;
+    TokenType old_tokentype = TOK_NULL;
+    TokenType new_tokentype = TOK_EOF;
 
+    Token null_token = (Token){
+        .character = c_len,
+        .count = 1,
+        .line = line,
+        .token_type = TOK_EOF,
+    };
+    tokens[amount_of_tokens - 1] = null_token;
+
+    for (int i = 0; i < string_len; i++) {
+        if (old_tokentype == new_tokentype)
+        switch (str[i]) {
+            case '+':
+                break;
+        }
+
+        c_len++;
+    }
+
+    return tokens;
+}
+
+    /*
     for (int i = 0; i < string_len; i++) {
         Token tok = { 0 };
         tok.token_type = TOK_EOF;
@@ -41,65 +69,41 @@ Token *tokenize(const char *str) {
         switch (str[i]) {
             case '+':
                 tok.token_type = TOK_PLUS;
-                /*t_count++;
-                tok.line = line;
-                tok.c_len = c_len;*/
                 tokens[t_count] = tok;
                 break;
-            
+
             case '-':
                 tok.token_type = TOK_MINUS;
-                /*t_count++;
-                tok.line = line;
-                tok.c_len = c_len;*/
                 tokens[t_count++] = tok;
                 break;
             
             case '<':
                 tok.token_type = TOK_LEFT_BRACKET;
-                /*t_count++;
-                tok.line = line;
-                tok.c_len = c_len;*/
                 tokens[t_count++] = tok;
                 break;
             
             case '>':
                 tok.token_type = TOK_RIGHT_BRACKET;
-                /*t_count++;
-                tok.line = line;
-                tok.c_len = c_len;*/
                 tokens[t_count++] = tok;
                 break;
             
             case '[':
                 tok.token_type = TOK_LEFT_BRACE;
-                /*t_count++;
-                tok.line = line;
-                tok.c_len = c_len;*/
                 tokens[t_count++] = tok;
                 break;
             
             case ']':
                 tok.token_type = TOK_RIGHT_BRACE;
-                /*t_count++;
-                tok.line = line;
-                tok.c_len = c_len;*/
                 tokens[t_count++] = tok;
                 break;
             
             case '.':
                 tok.token_type = TOK_PERIOD;
-                /*t_count++;
-                tok.line = line;
-                tok.c_len = c_len;*/
                 tokens[t_count++] = tok;
                 break;
             
             case ',':
                 tok.token_type = TOK_COMMA;
-                /*t_count++;
-                tok.line = line;
-                tok.c_len = c_len; //c_len++;*/
                 tokens[t_count++] = tok;
                 break;
 
@@ -117,6 +121,4 @@ Token *tokenize(const char *str) {
         .line = line,
         .token_type = TOK_EOF,
     };
-
-    return tokens;
-}
+    */

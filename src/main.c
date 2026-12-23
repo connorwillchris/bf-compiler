@@ -1,7 +1,10 @@
 #include <stdio.h>
+#include <string.h>
+
 #include "compiler.h"
 
 int main(int argc, char **argv) {
+    // NOTE: KEEP THIS HERE
     /*
     if (argc <= 1) {
         printf("Usage: [usage here]\n");
@@ -13,12 +16,8 @@ int main(int argc, char **argv) {
     }
     */
 
-    const char string[] = ">++++++++[<++++++++>-]<+ A";
+    const char string[] = ">++++++++[<++++++++>-]<+ 'A'";
     Token *tokens = tokenize(string);
-
-    for (int i = 0; i < sizeof(*tokens); i++) {
-        printf("TOKENTYPE: %d\n", tokens[i].token_type);
-    }
 
     // quick and dirty remove!
     free(tokens);

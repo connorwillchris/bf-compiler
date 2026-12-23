@@ -10,8 +10,9 @@ typedef enum TokenType TokenType;
 
 struct Token {
     size_t line;
-    size_t c_len;
+    size_t character;
     TokenType token_type;
+    size_t count;
 };
 
 enum TokenType {
@@ -21,6 +22,8 @@ enum TokenType {
     TOK_LEFT_BRACKET,   TOK_RIGHT_BRACKET,      // <>
     TOK_LEFT_BRACE,     TOK_RIGHT_BRACE,        // []
     TOK_PERIOD,         TOK_COMMA,              // .,
+    TOK_NULL,           // NULL token, or not-started yet
+    
 };
 
 Token *tokenize(const char *str);
