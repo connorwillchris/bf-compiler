@@ -7,30 +7,60 @@
 struct Token {
     size_t line;
     size_t character;
-    TokenType token_type;
+    char token_type;
     size_t count;
 };
 
 typedef struct Scanner {
     Token *tokens;
     size_t token_count;
+    char *source;
 } Scanner;
 
-enum TokenType {
-    TOK_EOF = 0,                                // end of file
+// token types:
+/*
+    + - < > [ ] . ,
+*/
 
-    TOK_PLUS,           TOK_MINUS,              // +-
-    TOK_LEFT_BRACKET,   TOK_RIGHT_BRACKET,      // <>
-    TOK_LEFT_BRACE,     TOK_RIGHT_BRACE,        // []
-    TOK_PERIOD,         TOK_COMMA,              // .,
-    TOK_NULL,           // NULL token, or not-started yet
-};
+// function defs here
 
-Scanner *new_scanner() {
+static size_t how_many_tokens(char *source) {
+    size_t len;
+
+    for (int i = 0; i < strlen(source); i++) {
+        switch (source[i]) {
+            case '+':
+            case '-':
+            case '<':
+            case '>':
+            case '[':
+            case ']':
+            case '.':
+            case ',':
+                len++;
+                break;
+            default:
+                break;
+        }
+    }
+
+    return len;
+}
+
+static Token *scan(Scanner *scanner) {
+    
+} 
+
+Scanner *new_scanner(char *source) {
+    // create the scanner obj
     Scanner* scanner = (Scanner *)malloc(sizeof(Scanner));
+    // find out how many tokens are in the string
+    size_t tokens_count = how_many_tokens(source) + 1; // add one to support the EOF token, which would be zero
 
-    scanner->tokens = NULL; // nothing yet
-    scanner->token_count = 0;
+    // now we initialize everything
+    scanner->tokens = (Token *)malloc(tokens_count * sizeof(Token));
+    scanner->token_count = tokens_count;
+    scanner->source = source;
 
     return scanner;
 }
@@ -38,6 +68,7 @@ Scanner *new_scanner() {
 void free_scanner(Scanner *scanner) {
     free(scanner->tokens);
     scanner->tokens = NULL; // deinit everything related to TOKENS
+    scanner->source = NULL; // deinit the source, it's held on the stack iirc
 
     free(scanner); // now, we free the scanner too
 }

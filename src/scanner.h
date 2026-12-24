@@ -3,23 +3,16 @@
 
 #include <stddef.h>
 
-// TOKENS
 struct Token;
 typedef struct Token Token;
-
-enum TokenType;
-typedef enum TokenType TokenType;
 
 struct Scanner;
 typedef struct Scanner Scanner;
 
-// FINISHED
-Scanner *new_scanner();
+Scanner *new_scanner(char *source);
+
 void free_scanner(Scanner *scanner);
 
-/* TODO */
-Token scan_token(Scanner *scanner);
-
-//void free_tokens(Token *t);
+//Token scan_token(Scanner *scanner);
 
 #endif
