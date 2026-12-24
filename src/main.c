@@ -2,26 +2,18 @@
 #include <string.h>
 #include <stdlib.h>
 
-#include "compiler.h"
+#include "scanner.h"
 
 int main(int argc, char **argv) {
-    // NOTE: KEEP THIS HERE
-    /*
-    if (argc <= 1) {
-        printf("Usage: [usage here]\n");
-        return 1;
-    }
+    //const char string[] = ">++++++++[<++++++++>-]<+ A\n";
 
-    for (int file = 1; file < argc; file++) {
-        printf("Filename %d: %s\n\n", file, argv[file]);
-    }
-    */
+    Scanner *scanner = new_scanner();
+    printf("Initialized scanner!\n");
 
-    const char string[] = ">++++++++[<++++++++>-]<+ A\n";
-    Token *tokens = tokenize(string);
+    
 
-    // quick and dirty remove!
-    free(tokens);
+    free_scanner(scanner);
+    printf("Deitialized scanner!\n");
 
     return 0;
 }
