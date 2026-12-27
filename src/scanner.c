@@ -100,6 +100,7 @@ void scan(Scanner *scanner) {
     tok.token_type = 0;
     scanner->tokens[tc] = tok;
 
+    // DEBUGGING HERE
     printf("TOKS: ");
     for (int i = 0; i < scanner->token_count; i++) printf("%c ", scanner->tokens[i].token_type);
     printf("\n");
