@@ -1,6 +1,7 @@
 #include <string.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <stddef.h>
 
 #include "scanner.h"
 
@@ -8,7 +9,7 @@ struct Token {
     size_t line;
     size_t character;
     char token_type;
-    size_t count;
+    //size_t count;
 };
 
 typedef struct Scanner {
@@ -21,8 +22,6 @@ typedef struct Scanner {
 /*
     + - < > [ ] . ,
 */
-
-// function defs here
 
 static size_t how_many_tokens(char *source) {
     size_t len;
@@ -47,8 +46,63 @@ static size_t how_many_tokens(char *source) {
     return len;
 }
 
-static Token *scan(Scanner *scanner) {
-    
+void scan(Scanner *scanner) {
+    char *source = scanner->source;
+
+    Token tok;
+    size_t line = 1;
+    size_t c = 0;
+    size_t tc = 0;
+    for (int i = 0; i < scanner->token_count; i++) {
+        c++;
+        tok.line = line;
+        tok.character = c;
+
+        switch (source[i]) {
+            case '+':
+                tok.token_type = '+';
+                break;
+            case '-':
+                tok.token_type = '-';
+                break;
+            case '<':
+                tok.token_type = '<';
+                break;
+            case '>':
+                tok.token_type = '>';
+                break;
+            case '[':
+                tok.token_type = '[';
+                break;
+            case ']':
+                tok.token_type = ']';
+                break;
+            case '.':
+                tok.token_type = '.';
+                break;
+            case ',':
+                tok.token_type = ',';
+                break;
+
+            case '\n':
+                line++;
+                c = 0;
+                break;
+            default:
+                break;
+        }
+
+        c++;
+        scanner->tokens[tc++] = tok;
+    }
+
+    tc--;
+    tok.token_type = 0;
+    scanner->tokens[tc] = tok;
+
+    printf("TOKS: ");
+    for (int i = 0; i < scanner->token_count; i++) printf("%c ", scanner->tokens[i].token_type);
+    printf("\n");
 } 
 
 Scanner *new_scanner(char *source) {
@@ -62,6 +116,11 @@ Scanner *new_scanner(char *source) {
     scanner->token_count = tokens_count;
     scanner->source = source;
 
+    /*scan(scanner);
+    printf("TOKS:");
+    for (int i = 0; i < scanner->token_count; i++) printf("%c ", scanner->tokens[i].token_type);
+    printf("\n");*/
+
     return scanner;
 }
 
@@ -72,3 +131,11 @@ void free_scanner(Scanner *scanner) {
 
     free(scanner); // now, we free the scanner too
 }
+
+/*
+void scan(Scanner *scanner) {
+    //scan(scanner);
+    printf("TOKS:");
+    for (int i = 0; i < scanner->token_count; i++) printf("%c ", scanner->tokens[i].token_type);
+    printf("\n");
+}*/

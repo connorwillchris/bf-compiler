@@ -13,6 +13,6 @@ Scanner *new_scanner(char *source);
 
 void free_scanner(Scanner *scanner);
 
-//Token scan_token(Scanner *scanner);
+void scan(Scanner *scanner);
 
 #endif

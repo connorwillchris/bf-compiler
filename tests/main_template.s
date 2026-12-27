@@ -28,12 +28,11 @@ main:
 .LFB0:
     pushq   %rbp            // push the base-p register
     movq    %rsp, %rbp      // move stack to base pointer, like normal
-
+    
     // PROGRAM EXECUTES HERE
 
     popq    %rbp            // then pop base pointer, like normal
     ret                     // program is DONE
-    .cfi_endproc            // ???
 .LFE0:
     .size   main, .-main
     .ident  "GCC: (GNU) 16.2.1 20260810"

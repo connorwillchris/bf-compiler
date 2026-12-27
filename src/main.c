@@ -5,12 +5,12 @@
 #include "scanner.h"
 
 int main(int argc, char **argv) {
-    //const char string[] = ">++++++++[<++++++++>-]<+ A\n";
+    const char source_code[] = ">++++++++[<++++++++>-]<+. A\n";
 
-    Scanner *scanner = new_scanner();
+    Scanner *scanner = new_scanner(source_code);
     printf("Initialized scanner!\n");
 
-    
+    scan(scanner);
 
     free_scanner(scanner);
     printf("Deitialized scanner!\n");
