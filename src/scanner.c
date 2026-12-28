@@ -9,7 +9,6 @@ struct Token {
     size_t line;
     size_t character;
     char token_type;
-    //size_t count;
 };
 
 typedef struct Scanner {
@@ -18,10 +17,18 @@ typedef struct Scanner {
     char *source;
 } Scanner;
 
-// token types:
 /*
     + - < > [ ] . ,
 */
+
+static debug(Scanner *scanner) {
+    //printf("TOKS: ");
+    for (int i = 0; i < scanner->token_count; i++) {
+        printf("%u:%u %c\n", scanner->tokens[i].line, scanner->tokens[i].character, scanner->tokens[i].token_type);
+    }
+
+    printf("\n");
+}
 
 static size_t how_many_tokens(char *source) {
     size_t len;
@@ -43,6 +50,7 @@ static size_t how_many_tokens(char *source) {
         }
     }
 
+    printf("TOKEN-LEN: %d\n", len);
     return len;
 }
 
@@ -53,11 +61,8 @@ void scan(Scanner *scanner) {
     size_t line = 1;
     size_t c = 0;
     size_t tc = 0;
-    for (int i = 0; i < scanner->token_count; i++) {
-        c++;
-        tok.line = line;
-        tok.character = c;
 
+    for (int i = 0; i < strlen(scanner->source); i++) {
         switch (source[i]) {
             case '+':
                 tok.token_type = '+';
@@ -83,28 +88,29 @@ void scan(Scanner *scanner) {
             case ',':
                 tok.token_type = ',';
                 break;
-
             case '\n':
                 line++;
                 c = 0;
                 break;
+            /*case '\0':
+
+                break;*/
             default:
                 break;
         }
 
-        c++;
+        tok.line = line;
+        tok.character = ++c;
+
         scanner->tokens[tc++] = tok;
     }
 
-    tc--;
     tok.token_type = 0;
-    scanner->tokens[tc] = tok;
+    scanner->tokens[--tc] = tok;
 
     // DEBUGGING HERE
-    printf("TOKS: ");
-    for (int i = 0; i < scanner->token_count; i++) printf("%c ", scanner->tokens[i].token_type);
-    printf("\n");
-} 
+    debug(scanner);
+}
 
 Scanner *new_scanner(char *source) {
     // create the scanner obj
