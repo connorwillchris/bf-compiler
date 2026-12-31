@@ -36,7 +36,7 @@ _start:
     */
 
     xor     %eax, %eax
-    call main
+    call    main
 
     # exit code, which is returned by the main function
     mov     %eax, %edi # first argument which is the exit_status
